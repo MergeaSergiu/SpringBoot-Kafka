@@ -23,4 +23,12 @@ public class KafkaConsumerService {
         }
         System.out.println("Message received from topic2: " + message);
     }
+
+
+    public void consume3(String message) {
+        if(message.contains("fail")){
+            throw new RuntimeException("Processing failed");
+        }
+
+    }
 }

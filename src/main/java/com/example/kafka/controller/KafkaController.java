@@ -1,9 +1,10 @@
 package com.example.kafka.controller;
 
+import com.example.kafka.dto.EmailEvent;
+
 import com.example.kafka.service.KafkaProducerService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class KafkaController {
@@ -15,10 +16,16 @@ public class KafkaController {
     }
 
     @GetMapping("/send")
-    public String sendMessage(@RequestParam String message) {
+    public ResponseEntity<String> sendMessage(@RequestParam String message) {
         //kafkaProducerService.sendMessage(message);
         kafkaProducerService.send(message);
-        return "Message sent successfully";
+        return ResponseEntity.ok("Message sent successfully");
+    }
+
+    @PostMapping("/send-email")
+    public ResponseEntity<String> sendEmail(@RequestBody EmailEvent emailEvent) {
+        kafkaProducerService.sendEmailEvent(emailEvent);
+        return ResponseEntity.ok("Email sent successfully");
     }
 
 }

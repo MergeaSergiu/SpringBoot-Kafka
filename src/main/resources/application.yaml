@@ -5,6 +5,7 @@ spring:
     bootstrap-servers: kafka:9092
     consumer:
       group-id: group_id
+      email-id: email-group
       auto-offset-reset: earliest
       enable-auto-commit: false
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
@@ -16,8 +17,19 @@ spring:
       properties:
         enable.idempotence: true
       acks: all
+  mail:
+    properties:
+      mail:
+        smtp:
+          auth: false
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+    host: localhost
+    port: 1025
 app:
   kafka:
     topics:
       topic1: my_topics
       topic2: topic_2
+      topic3: email-event
