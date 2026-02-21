@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: kafka
+  kafka:
+    bootstrap-servers: kafka:9092
+    consumer:
+      group-id: group_id
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      retries: 10
+      properties:
+        enable.idempotence: true
+      acks: all
+app:
+  kafka:
+    topics:
+      topic1: my_topics
+      topic2: topic_2
